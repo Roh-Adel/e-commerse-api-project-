@@ -1,16 +1,21 @@
 require("dotenv").config();
 
 const express = require("express");
-const mongoose = require("mongoose");
+
+const connectDB = require("./db/connect");
+
+const config = require("./config/config");
+
 const productRoutes = require("./routes/products");
 const cartRoutes = require("./routes/cart.routes");
 const orderRoutes = require("./routes/order.routes");
+const categoryRoutes = require("./routes/category.routes");
+
+const errorHandler = require("./middleware/errorHandler");
 
 const app = express();
 
 app.use(express.json());
-
-const categoryRoutes = require("./routes/category.routes");
 
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
@@ -24,23 +29,14 @@ app.use((req, res) => {
   });
 });
 
-const errorHandler = require("./middleware/errorHandler");
-
 app.use(errorHandler);
 
 async function startServer() {
-  try {
-    await mongoose.connect(process.env.MONGO_URI);
+  await connectDB();
 
-    console.log("Connected to MongoDB");
-
-    app.listen(process.env.PORT, () => {
-      console.log(`Server running on port ${process.env.PORT}`);
-    });
-
-  } catch (error) {
-    console.error("Database connection failed:", error);
-  }
+  app.listen(config.port, () => {
+  console.log(`Server running on port ${config.port}`);
+});
 }
 
 startServer();
