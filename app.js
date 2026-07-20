@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const express = require("express");
 const mongoose = require("mongoose");
+const productRoutes = require("./routes/products");
 
 const app = express();
 
@@ -10,6 +11,7 @@ app.use(express.json());
 const categoryRoutes = require("./routes/category.routes");
 
 app.use("/api/categories", categoryRoutes);
+app.use("/api/products", productRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
