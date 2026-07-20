@@ -3,6 +3,7 @@ require("dotenv").config();
 const express = require("express");
 const mongoose = require("mongoose");
 const productRoutes = require("./routes/products");
+const cartRoutes = require("./routes/cart.routes");
 
 const app = express();
 
@@ -12,6 +13,7 @@ const categoryRoutes = require("./routes/category.routes");
 
 app.use("/api/categories", categoryRoutes);
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
